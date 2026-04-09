@@ -24,17 +24,6 @@ Les modules d’inventaire, de tarification, de facturation et de comptabilité 
 
 Projet en phase de cadrage / exploration produit.
 
-## Contribuer
-
-Le projet est encore au début, donc avant d’implémenter quoi que ce soit, l’idée est de garder une discipline simple : privilégier les contributions petites, ciblées et cohérentes avec le POC.
-
-### Workflow suggéré
-
-- créer une branche par sujet ;
-- faire des commits petits et explicites ;
-- ouvrir une PR avec le contexte, l’intention et les impacts ;
-- documenter toute hypothèse produit importante.
-
 ## Principes du projet
 
 - simplicité avant sophistication ;
@@ -42,17 +31,29 @@ Le projet est encore au début, donc avant d’implémenter quoi que ce soit, l�
 - rapidité d’usage avant richesse fonctionnelle ;
 - conformité avant bricolage comptable douteux.
 
-## Personalisation de GitHub Copilot
-
-This repository contains the markdown files for customizing Github copilot for VsCode and Visual studio.
-
-For more information :
-- [VsCode: custom-instructions](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)
-- [VsCode: copilot-customization](https://code.visualstudio.com/docs/copilot/copilot-customization)
-- [Visual Studio: custom-instructions](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot-in-visual-studio)
-
 ## Nom du projet
 
 - **Owner GitHub** : `popforge`
 - **Produit** : **Pop Salon**
 - **Repository** : `pop-salon`
+
+
+## Comment contribuer
+1. Exécute l'installation des hooks si nécessaire, crée la branche à partir du numéro d'issue,
+et génère le fichier CHG dans la nouvelle branche.
+```powershell
+.\scripts\start-change.ps1 -IssueNumber 1 -Repo popforge/pop-salon -UseIssueTitle
+# ou sans récupération du titre GitHub :
+.\scripts\start-change.ps1 -IssueNumber 1
+```
+2. Modifier le code (ajouter `change_id` dans chaque fichier) et committer
+```powershell
+git add <files>
+git commit -m "CHG-YYYYMMDD-NN: courte description"
+```
+3. Valider localement, push & PR
+```powershell
+.\tools\validate-change-metadata.ps1
+git push -u origin HEAD
+```
+Dans la PR : référencez l'issue et le CHG (ex. `Fixes #1`, lien vers le fichier CHG).

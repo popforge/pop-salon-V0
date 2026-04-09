@@ -1,18 +1,40 @@
-id: CHG-20260327-01
-title: "Short title"
+id: CHG-20260327-02
+title: "Add confirmation page before sending la demande de r├®servation de rendez-vous"
 summary: |
-  One-paragraph summary explaining intent and rationale of the change.
-author: Your Name <you@example.com>
-date: 2026-03-26
+  ## Problem
+  Currently, when a user submits a reservation request (demande de r├®servation de rendez-vous), the action is performed immediately without a confirmation step. This can lead to accidental submissions and may affect user experience.
+  
+  ## Proposed Solution
+  Implement a confirmation page that appears after a user completes the reservation form but before the request is actually sent. The confirmation page should:
+  - Display a summary of all reservation details entered by the user.
+  - Allow the user to confirm or edit their information before final submission.
+  - Clearly indicate the actions to "Confirm" or "Go Back."
+  
+  ## Benefits
+  - Prevents accidental reservation submissions.
+  - Increases user confidence by allowing them to review details.
+  - Provides a more standard user interaction flow for reservations.
+  
+  ## Suggested Implementation Notes
+  - Apply the confirmation step to all reservation flows (both new and modified appointments).
+  - Use consistent UI/UX design with the rest of Pop Salon.
+  - Ensure accessibility standards are maintained for the new confirmation page.
+
+  Modifiez les fichiers sous le scope pour ajouter la modification dans l'analyse et les wireframes
+  en format html.
+
+author: Poppy <37725632+popforge@users.noreply.github.com>
+date: 2026-03-27
 scope:
-  - path/to/modified/file1
-  - path/to/modified/file2
-pr: ""  # l'URL de la Pull Request
-commit: ""  # SHA principal du commit
-ticket: ""  # ticket lié (Jira/GH issue)
+  - design-artifacts\G-Product-Development\epic-01-parcours-reservation-cliente\epic-01.md
+  - design-artifacts\G-Product-Development\epic-01-parcours-reservation-cliente\story-1.4-soumission-demande.md
+  - design-artifacts\C-UX-Scenarios\client\*
+
+pr: ""
+commit: ""
+ticket: "https://github.com/popforge/pop-salon/issues/1"
 dependencies: []
-status: draft # draft | merged | deployed
+status: draft
 migration_notes: |
-  - étape 1: ...
-  - étape 2: ...
+  - 
 tests_updated: false
